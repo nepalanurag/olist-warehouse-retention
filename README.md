@@ -44,7 +44,7 @@ Repeat rate is a property of the **first order**, not of the region
 recovery, a second-purchase voucher run as an experiment, category-led
 re-engagement), each with the A/B test that would prove it and the
 sample-size logic behind it. Every number in this README is computed by
-the pipeline and traceable to a file in `outputs/` or to `RUN_LOG.txt`.
+the pipeline and traceable to a file in `outputs/` or to `docs/run_log.txt`.
 
 ## Run it
 
@@ -59,7 +59,7 @@ python scripts/export_outputs.py         # writes outputs/*.csv
 
 CI (`.github/workflows/ci.yml`) runs exactly this sequence — download,
 load, build, sqlfluff lint, export — on every push and pull request, so a
-failing data test fails the build. `RUN_LOG.txt` captures a from-scratch
+failing data test fails the build. `docs/run_log.txt` captures a from-scratch
 run and the upgrade run of the same sequence.
 
 ## Warehouse shape
@@ -156,5 +156,5 @@ outputs/    cohort_retention.csv (225 rows) · segment_retention.csv
             (27 states) · repeat_drivers.csv (23 rows) ·
             data_quality_report.csv (6 checks)
 .github/    workflows/ci.yml — download → build → lint → export
-RUN_LOG.txt from-scratch build log (PASS=52) + upgrade run (PASS=54)
+docs/run_log.txt from-scratch build log (PASS=52) + upgrade run (PASS=54)
 ```
